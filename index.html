@@ -1,0 +1,960 @@
+html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAS Pre-Promotion Exam – Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --green: #1a6b3c;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9b5a;
+    --gold: #c8902a;
+    --gold-light: #fdf6e3;
+    --red: #b03030;
+    --red-light: #fdf0f0;
+    --blue: #1b4f8a;
+    --blue-light: #eef4fb;
+    --purple: #5b3a8e;
+    --purple-light: #f3effa;
+    --bg: #f7f9f5;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --border: #d1d5db;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, #0f4a2a 100%);
+    color: white;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .hero .flag { font-size: 2.5rem; margin-bottom: 12px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 8px;
+  }
+  .hero .subtitle {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .hero .urdu-title {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 20px 20px 0;
+    background: var(--green);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: rgba(255,255,255,0.8);
+    padding: 10px 18px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: white;
+    color: var(--green);
+  }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 28px 20px; max-width: 900px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* TOPIC CARD */
+  .topic-card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-icon { font-size: 1.6rem; }
+  .topic-title-wrap { flex: 1; }
+  .topic-en { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .topic-ur { font-size: 0.9rem; color: var(--muted); margin-top: 2px; font-style: italic; }
+  .toggle-arrow {
+    font-size: 1.1rem;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .topic-card.open .toggle-arrow { transform: rotate(180deg); }
+
+  .topic-body { display: none; padding: 0 22px 22px; }
+  .topic-card.open .topic-body { display: block; }
+
+  /* EXPLANATION BOX */
+  .explain-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .explain-box.english { background: var(--blue-light); border-left: 4px solid var(--blue); }
+  .explain-box.urdu { background: var(--gold-light); border-left: 4px solid var(--gold); }
+  .explain-box h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+  .explain-box.english h4 { color: var(--blue); }
+  .explain-box.urdu h4 { color: var(--gold); }
+  .explain-box p { font-size: 0.95rem; line-height: 1.75; }
+
+  /* KEYWORDS */
+  .keywords-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .kw {
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid #a8d8be;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* MCQ QUICK TABLE */
+  .mcq-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+  .mcq-table th {
+    background: var(--green);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .mcq-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .mcq-table tr:last-child td { border-bottom: none; }
+  .mcq-table tr:hover td { background: var(--green-light); }
+  .ans { background: #d4edda; color: #145a2e; padding: 3px 10px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+  .mcq-table .num { color: var(--muted); font-weight: 700; font-size: 0.8rem; }
+
+  /* TIPS BOX */
+  .tip-box {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+  }
+  .tip-box h4 { font-size: 0.8rem; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .tip-box p { font-size: 0.9rem; }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    background: var(--purple-light);
+    border-left: 4px solid var(--purple);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .summary-box h3 { color: var(--purple); font-size: 1rem; margin-bottom: 10px; }
+  .summary-box ul { padding-left: 18px; }
+  .summary-box li { margin-bottom: 6px; font-size: 0.92rem; }
+
+  /* NUMBERS HIGHLIGHT */
+  .num-highlight {
+    background: var(--gold);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--green);
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--green-light);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .tab-nav { padding: 12px 10px 0; gap: 4px; }
+    .tab-btn { padding: 8px 12px; font-size: 0.78rem; }
+    .topic-header { padding: 14px 16px; }
+    .topic-body { padding: 0 16px 16px; }
+    .mcq-table { font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="flag">🇵🇰</div>
+  <h1>NAS Pre-Promotion MCQ Exam<br>Complete Study Guide</h1>
+  <div class="subtitle">National Assembly Secretariat — Full Taiyari</div>
+  <div class="urdu-title">مکمل تیاری — انگلش اور رومن اردو میں</div>
+  <div class="badge-row">
+    <span class="badge">📚 Time & Stress Management</span>
+    <span class="badge">✍️ Reading & Writing Skills</span>
+    <span class="badge">🏛️ HRM & E&D Rules</span>
+    <span class="badge">📜 Constitution of Pakistan</span>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('stress')">⏰ Time & Stress</button>
+  <button class="tab-btn" onclick="showTab('rw')">✍️ Reading & Writing</button>
+  <button class="tab-btn" onclick="showTab('hrm')">🏛️ HRM & E&D Rules</button>
+  <button class="tab-btn" onclick="showTab('const')">📜 Constitution</button>
+  <button class="tab-btn" onclick="showTab('summary')">📋 Quick Summary</button>
+</div>
+
+<!-- ===================== TAB 1: TIME & STRESS ===================== -->
+<div class="tab-content active" id="tab-stress">
+
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">🗂️</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">ABCDE Priority Method</div>
+        <div class="topic-ur">ABCDE Tarteeb ka Tareeqa — Tasks ko priority dena</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p>The <strong>ABCDE Method</strong> is a task prioritization system. Each task gets a letter:<br>
+        <strong>A = Must Do</strong> — most important, serious consequences if skipped (e.g. Senate report due today)<br>
+        <strong>B = Should Do</strong> — important but milder consequences<br>
+        <strong>C = Nice to Do</strong> — no real consequences<br>
+        <strong>D = Delegate</strong> — assign to someone else<br>
+        <strong>E = Eliminate</strong> — low-value, time-wasting activities (browsing, endless emails)</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p>ABCDE Method mein apne kaam ko letters dete hain:<br>
+        <strong>A = Zaroor karna hai</strong> — agar nahi kiya toh bari mushkil hogi. Misaal: aaj Senate report submit karni hai.<br>
+        <strong>B = Karna chahiye</strong> — zaruri hai par chhota nuqsan<br>
+        <strong>C = Karna acha lagega</strong> — zaruri nahi<br>
+        <strong>D = Delegate karo</strong> — kisi aur ko de do<br>
+        <strong>E = Khatam karo</strong> — bilkul bekar kaam, waqt barbad karte hain</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">ABCDE Method</span>
+        <span class="kw">Prioritization</span>
+        <span class="kw">Must Do / Eliminate</span>
+        <span class="kw">Delegate</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q2</td><td>Senate report due today → which gets "A"?</td><td><span class="ans">C — Finalize Senate Report</span></td></tr>
+        <tr><td class="num">Q21</td><td>Spending time on low-value activities = ABCDE category?</td><td><span class="ans">C — Eliminate</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">⏱️</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Time Blocking & Two-Minute Rule</div>
+        <div class="topic-ur">Time Block karna aur Do Minute wala Rule</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Time Blocking</strong>: Reserve specific hours for specific types of work. Example: Block 9–11 AM only for deep/strategic work — no emails, no meetings. This prevents the problem of spending all day on emails and never finishing strategic tasks.<br><br>
+        <strong>Two-Minute Rule</strong>: If a task takes less than 2 minutes (e.g. a short email reply), do it immediately. Do not postpone it — that creates a backlog of tiny unfinished tasks.</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Time Blocking</strong>: Apne din ke specific ghante specific kaam ke liye reserve karo. Jaise 9–11 baje sirf mushkil strategic kaam karo — koi email nahi, koi meeting nahi. Isse deep work ho jata hai.<br><br>
+        <strong>Two-Minute Rule</strong>: Agar koi kaam 2 minute se kam mein ho jaye (jaise ek chhoti email), toh abhi karo. Kal pe mat chhodho — warna chhoti chhotien cheezein ikattha ho jaati hain.</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Time Blocking</span>
+        <span class="kw">Deep Work</span>
+        <span class="kw">Two-Minute Rule</span>
+        <span class="kw">Procrastination</span>
+        <span class="kw">Buffer Blocks</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q1</td><td>Staff spend day on emails, strategic work unfinished → best technique?</td><td><span class="ans">B — Time Blocking for Deep Work</span></td></tr>
+        <tr><td class="num">Q3</td><td>Postponing short emails under 1 minute → principle ignored?</td><td><span class="ans">D — Two-Minute Rule</span></td></tr>
+        <tr><td class="num">Q29</td><td>Protects productivity from unexpected interruptions?</td><td><span class="ans">C — Buffer Blocks</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">🧠</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Energy Management & Brain Rhythm</div>
+        <div class="topic-ur">Energy Management — Apne dimagh ki timing se kaam karna</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Energy Management</strong>: The key idea is that <em>"managing energy is often more powerful than managing time."</em> Schedule your hardest tasks during your <strong>peak mental energy hours</strong> (usually morning for most people). Doing strategic thinking when mentally exhausted is ineffective.<br><br>
+        <strong>90-Minute Work Blocks</strong>: The brain naturally works in ~90-minute cycles (ultradian rhythms). Work for 90 minutes, then take a recovery break. Avoid working 4 hours straight without breaks.<br><br>
+        <strong>Brain Rhythm</strong>: Scheduling important work when you're tired violates the principle of "working with brain rhythm."</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Energy Management</strong>: Waqt se zyada apni energy manage karna zaroori hai. Jab dimagh fresh ho (subah ke waqt), tab mushkil kaam karo. Raat ko thake hue policy discussions mat karo.<br><br>
+        <strong>90-Minute Rule</strong>: Dimagh 90 minute ke cycles mein kaam karta hai. 90 minute kaam karo, phir break lo. Lagatar 4 ghante kaam karne se productivity girti hai.<br><br>
+        <strong>Key Baat</strong>: "Schedule your priorities" — matlab: important kaam apne aap nahi hotey, unhe apni diary mein pehle se likhna parta hai.</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Energy Management</span>
+        <span class="kw">90-Minute Blocks</span>
+        <span class="kw">Brain Rhythm</span>
+        <span class="kw">Peak Mental Energy</span>
+        <span class="kw">Recovery Breaks</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q4</td><td>Policy discussions scheduled at night when mentally exhausted → which principle violated?</td><td><span class="ans">C — Working with Brain Rhythm</span></td></tr>
+        <tr><td class="num">Q9</td><td>4 hours continuous work → productivity declining → what to do?</td><td><span class="ans">D — 90-min work blocks with recovery breaks</span></td></tr>
+        <tr><td class="num">Q10</td><td>Best training philosophy?</td><td><span class="ans">C — Managing energy is more powerful than managing time</span></td></tr>
+        <tr><td class="num">Q22</td><td>Best demonstration of energy management?</td><td><span class="ans">B — Scheduling difficult work during peak mental energy</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">🔥</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Stress Types: Acute, Chronic & Burnout</div>
+        <div class="topic-ur">Stress ki Qismein — Acute, Chronic aur Burnout</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Acute Stress</strong>: Short-term, temporary stress. It comes and goes. Example: feeling nervous before a presentation, then returning to normal afterward. This is normal and even helpful for performance.<br><br>
+        <strong>Chronic Stress</strong>: Long-term, ongoing stress that doesn't go away. Example: months of continuous work pressure without relief.<br><br>
+        <strong>Burnout</strong>: Result of prolonged stress. Signs: loss of motivation, hopelessness, emotional detachment from work, helplessness.<br><br>
+        <strong>Key Difference</strong>: Stress → Over-engagement (anxious, reactive). Burnout → Under-engagement (hopeless, detached).<br><br>
+        <strong>Stressor</strong>: Anything that triggers stress. Example: sudden deadline with limited time.<br><br>
+        <strong>Cortisol</strong>: The stress hormone — it helps regulate stress responses. It is NOT permanently removed by anything.</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Acute Stress</strong>: Chhota, waqti stress. Jaise presentation se pehle ghabrana, phir theek ho jana. Ye normal hai.<br><br>
+        <strong>Chronic Stress</strong>: Mahinon tak chalne wala stress. Kaam ka dard kabhi khatam nahi hota.<br><br>
+        <strong>Burnout</strong>: Jab zyada der tak stress ho toh insaan "burn out" ho jata hai — motivation khatam, kaam se nafrat, bekar feel karna.<br><br>
+        <strong>Stress vs Burnout Fark</strong>: Stress mein insaan zyada react karta hai (over-engaged). Burnout mein bilkul nahi karta (detached).<br><br>
+        <strong>Cortisol</strong>: Stress ka hormone hai — ye body ko stress mein help karta hai. Ye permanently khatam nahi hota.</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Acute Stress</span>
+        <span class="kw">Chronic Stress</span>
+        <span class="kw">Burnout</span>
+        <span class="kw">Stressor</span>
+        <span class="kw">Cortisol</span>
+        <span class="kw">Over-engagement</span>
+        <span class="kw">Detachment</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q5</td><td>Stress before report, normal afterward?</td><td><span class="ans">C — Acute Stress</span></td></tr>
+        <tr><td class="num">Q6</td><td>Lost motivation, hopeless, detached?</td><td><span class="ans">D — Burnout</span></td></tr>
+        <tr><td class="num">Q8</td><td>Best example of a stressor?</td><td><span class="ans">C — Sudden deadline with limited time</span></td></tr>
+        <tr><td class="num">Q23</td><td>Anxious and reactive under pressure → stress or burnout?</td><td><span class="ans">D — Over-engagement (Stress side)</span></td></tr>
+        <tr><td class="num">Q25</td><td>Cortisol correct statement?</td><td><span class="ans">C — It helps regulate stress responses</span></td></tr>
+        <tr><td class="num">Q27</td><td>Which reflects chronic stress?</td><td><span class="ans">C — Months of ongoing work pressure</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">💨</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Stress Relief: Physiological Sigh & Sphere of Contribution</div>
+        <div class="topic-ur">Stress Khatam karne ke Tareeqe</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Physiological Sigh Technique</strong>: The fastest way to reduce immediate physical stress. It involves a double inhale through the nose followed by a long exhale. This deflates the air sacs in the lungs and rapidly calms the nervous system.<br><br>
+        <strong>Sphere of Contribution Exercise</strong>: For people who feel everything is beyond their control. This exercise helps them identify what they CAN actually influence or contribute to, reducing feelings of helplessness.<br><br>
+        <strong>Perception</strong>: One key factor that determines how people react to stressors is their own <em>perception</em> — not salary, age, or rank.</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Physiological Sigh</strong>: Foran stress kam karne ka tareeqa. Naak se double saans lo, phir muh se dheeray chhoddo. Ye dil ko foran calm karta hai.<br><br>
+        <strong>Sphere of Contribution</strong>: Jo log sochte hain "kuch bhi mere bas mein nahi," unke liye ye exercise hai. Isse pata chalta hai ki aap actually kya kuch control kar sakte hain. Ye bebasiyan door karta hai.<br><br>
+        <strong>Perception (Soch)</strong>: Stress pe reaction salary ya umar se nahi, balki apni soch se aata hai.</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Physiological Sigh</span>
+        <span class="kw">Sphere of Contribution</span>
+        <span class="kw">Perception</span>
+        <span class="kw">Helplessness</span>
+        <span class="kw">Delegation</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q7</td><td>Everything feels out of control → which activity helps?</td><td><span class="ans">C — Sphere of Contribution Exercise</span></td></tr>
+        <tr><td class="num">Q24</td><td>Best immediate physiological stress reduction?</td><td><span class="ans">B — Physiological Sigh Technique</span></td></tr>
+        <tr><td class="num">Q26</td><td>Assigning repetitive tasks to assistants follows?</td><td><span class="ans">C — Delegation Principle</span></td></tr>
+        <tr><td class="num">Q28</td><td>What influences how people react to stressors?</td><td><span class="ans">D — Perception</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== TAB 2: READING & WRITING ===================== -->
+<div class="tab-content" id="tab-rw">
+
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">👀</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Reading Techniques: Skimming, Scanning & Critical Reading</div>
+        <div class="topic-ur">Parhnay ke 3 Tareeqe — Skim, Scan aur Critical Reading</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Skimming</strong>: Reading quickly to get the <em>overall idea</em>. You look at headings, bold words, first sentences. Example: quickly reviewing headings and summaries to understand a report's main point.<br><br>
+        <strong>Scanning</strong>: Looking for a <em>specific piece of information</em> within a document. Example: searching a notice specifically for a submission deadline date.<br><br>
+        <strong>Critical Reading</strong>: Questioning the author's assumptions, evidence, and arguments. Going beyond just understanding — actually evaluating if the logic is sound. Example: while reading an article, you question whether the evidence actually supports the claim.</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Skimming</strong>: Jaldi parh ke puri baat samajhna. Headings aur bold words dekho. Jaise report ke headings se overall point samajhna.<br><br>
+        <strong>Scanning</strong>: Ek khas cheez dhoondna. Jaise notice mein deadline ki date dhoondna — poora padhna zaroori nahi.<br><br>
+        <strong>Critical Reading</strong>: Writer ki soch ko challenge karna. Sirf samajhna nahi — ye sochna ke "kya ye baat theek hai? kya proof hai?" Misaal: akhbar ki khabar parh ke sochna ke "kya evidence diya hai?"</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Skimming = Overall Idea</span>
+        <span class="kw">Scanning = Specific Info</span>
+        <span class="kw">Critical Reading = Questioning</span>
+        <span class="kw">Inference</span>
+        <span class="kw">Assumptions</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q11</td><td>Reviews headings/bold to get overall idea?</td><td><span class="ans">C — Skimming</span></td></tr>
+        <tr><td class="num">Q12</td><td>Searching for a specific deadline?</td><td><span class="ans">D — Scanning</span></td></tr>
+        <tr><td class="num">Q13</td><td>Questioning author's assumptions and evidence?</td><td><span class="ans">C — Critical Reading</span></td></tr>
+        <tr><td class="num">Q51</td><td>Identifying writer's hidden assumptions?</td><td><span class="ans">B — Critical Comprehension</span></td></tr>
+        <tr><td class="num">Q58</td><td>Critical reading differs because it...?</td><td><span class="ans">C — Questions assumptions and evidence</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">📝</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Writing Skills: Paraphrasing, Synthesis, Tone & Inference</div>
+        <div class="topic-ur">Likhne ke Tareeqe — Paraphrase, Synthesis, Tone aur Inference</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Paraphrasing</strong>: Rewriting someone else's content using your own words while keeping the same meaning. It is NOT copying.<br><br>
+        <strong>Synthesis</strong>: Combining multiple ideas from different sources into a new, unified understanding.<br><br>
+        <strong>Tone</strong>: The feeling/attitude conveyed by the writer. Example: "Immediate action needed" = Urgent/Concerned tone.<br><br>
+        <strong>Inference</strong>: Drawing a conclusion that is not directly stated. Example: "Factories darkened the skies, residents coughed" → inference: pollution is harming public health.<br><br>
+        <strong>Reporting Verbs</strong>: Words that show what someone said/did: <em>stated, suggested, criticized, agreed, questioned, claimed, added</em></p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Paraphrasing</strong>: Kisi ki baat apne alfaaz mein likhna, matlab wohi rahe par words alag hon.<br><br>
+        <strong>Synthesis</strong>: Alag alag jagahon se ideas leke ek naya samajh banana. Jaise research paper likhna.<br><br>
+        <strong>Tone</strong>: Writer ka andaz ya jazba. "Fori qadam uthao" = Urgent tone.<br><br>
+        <strong>Inference</strong>: Jo seedha nahi likha wo bhi samajhna. Jaise: "factory ka dhuaan tha, log khanste the" = pollution se sehat kharab ho rahi hai — ye inference hai.<br><br>
+        <strong>Reporting Verbs</strong>: Ye batate hain ke kisi ne kya kaha: stated = bataya, criticized = tanqeed ki, agreed = maana, questioned = shak kiya</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Paraphrasing</span>
+        <span class="kw">Synthesis</span>
+        <span class="kw">Inference</span>
+        <span class="kw">Tone</span>
+        <span class="kw">Reporting Verbs</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q14</td><td>"Factories darkened skies, residents coughed" → inference?</td><td><span class="ans">C — Pollution harming public health</span></td></tr>
+        <tr><td class="num">Q15</td><td>"Immediate action needed" → tone?</td><td><span class="ans">D — Urgent/Concerned</span></td></tr>
+        <tr><td class="num">Q18</td><td>Rewriting paragraph using different words, same meaning?</td><td><span class="ans">D — Paraphrasing</span></td></tr>
+        <tr><td class="num">Q19</td><td>Reporting verb expressing criticism?</td><td><span class="ans">C — Criticized</span></td></tr>
+        <tr><td class="num">Q53</td><td>Reporting verb expressing agreement?</td><td><span class="ans">C — Agreed</span></td></tr>
+        <tr><td class="num">Q54</td><td>Combining several ideas into new understanding?</td><td><span class="ans">B — Synthesis</span></td></tr>
+        <tr><td class="num">Q55</td><td>Drawing conclusions beyond direct info?</td><td><span class="ans">C — Inference and Interpretation</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">🔤</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Grammar: Sentence Types & Conditional Sentences</div>
+        <div class="topic-ur">Grammar — Jumlon ki Qismein aur Conditional Sentences</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 English Explanation</h4>
+        <p><strong>Simple Sentence</strong>: One independent clause. "The minister spoke."<br>
+        <strong>Compound Sentence</strong>: Two independent clauses joined by a conjunction (and, but, or). "The committee met, <em>and</em> members approved the proposal."<br>
+        <strong>Complex Sentence</strong>: One independent + one dependent clause. "<em>Although</em> funding increased, implementation was slow."<br>
+        <strong>Compound-Complex</strong>: Two independent + one dependent clause. "Parliament debated, <em>but</em> no agreement was reached <em>because</em> members disagreed."<br>
+        <strong>Dependent Clause</strong>: Cannot stand alone. "Because the meeting was postponed." (incomplete on its own)<br><br>
+        <strong>Conditional Sentences:</strong><br>
+        Type 0: Scientific fact. "If water reaches 100°C, it boils."<br>
+        Type 1 (Likely future): "If the proposal <em>is</em> approved, the project <em>will</em> begin."<br>
+        Type 2 (Unlikely/hypothetical): "If funding <em>were</em> increased, services <em>would</em> improve."<br>
+        Type 3 (Past regret): "If documents <em>had arrived</em> earlier, approval <em>would have</em> occurred."</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu Explanation</h4>
+        <p><strong>Simple</strong>: Sirf ek kaam wala jumlah. "Wazir ne baat ki."<br>
+        <strong>Compound</strong>: Do alag alag kaam, and/but se jude. "Committee mili <em>aur</em> proposal mana liya."<br>
+        <strong>Complex</strong>: Ek main kaam + ek tabe kaam. "<em>Although</em> paisa barha, kaam slow raha."<br>
+        <strong>Compound-Complex</strong>: Do main + ek tabe. "Parliament ne behas ki, <em>lekin</em> raazi nahi hue <em>kyunke</em> اختلاف تھا."<br>
+        <strong>Dependent Clause</strong>: Akela nahi khadha ho sakta. "Because meeting postpone hui" — yeh akela nahi chal sakta.<br><br>
+        <strong>Conditional:</strong><br>
+        Type 1 (Possible future): is/are + will — "Agar proposal <em>mana liya jaye</em>, kaam <em>shuru ho ga</em>."<br>
+        Type 2 (Dream/hypothetical): were + would — "Agar paisa <em>hota</em>, service <em>behtar hoti</em>."<br>
+        Type 3 (Past regret): had + would have — "Agar pehle <em>aa jata</em>, <em>mana liya jata</em>."</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Compound Sentence</span>
+        <span class="kw">Complex Sentence</span>
+        <span class="kw">Dependent Clause</span>
+        <span class="kw">Type 1 Conditional (will)</span>
+        <span class="kw">Type 2 Conditional (would)</span>
+        <span class="kw">Type 3 Conditional (would have)</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Topic</th><th>Answer</th></tr>
+        <tr><td class="num">Q16</td><td>Which is compound?</td><td><span class="ans">C — "The committee met, and members approved"</span></td></tr>
+        <tr><td class="num">Q17</td><td>Which is complex?</td><td><span class="ans">C — "Although funding increased, implementation was slow"</span></td></tr>
+        <tr><td class="num">Q20</td><td>Likely future conditional?</td><td><span class="ans">C — "If the proposal is approved, the project will begin"</span></td></tr>
+        <tr><td class="num">Q52</td><td>Which is a dependent clause?</td><td><span class="ans">C — "Because the meeting was postponed"</span></td></tr>
+        <tr><td class="num">Q56</td><td>Type-2 conditional?</td><td><span class="ans">C — "If funding were increased, services would improve"</span></td></tr>
+        <tr><td class="num">Q57</td><td>Compound-complex sentence?</td><td><span class="ans">C — "Parliament debated, but no agreement...because members disagreed"</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== TAB 3: HRM & E&D RULES ===================== -->
+<div class="tab-content" id="tab-hrm">
+
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">🏢</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">NAS HRM Best Practices</div>
+        <div class="topic-ur">National Assembly Secretariat — HRM ke Behtareen Tareeqe</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 Key Points</h4>
+        <p>• NAS employees governed by: <strong>National Assembly Secretariat Employees Act, 2018</strong><br>
+        • Also governed by: <strong>CSP (18-21) Rules, 2019</strong><br>
+        • Article 51 = seats/reserved seats in National Assembly (not employee count)<br>
+        • <strong>Rapid & Merit-Based Elevation Initiative</strong> = quick, merit-based promotion system<br>
+        • <strong>Quick Response by HR</strong> target = <span class="num-highlight">Same Day</span> resolution<br>
+        • <strong>Digitalization</strong> uses: <span class="num-highlight">HRMIS, BMA & ESS</span><br>
+        • <strong>FFI</strong> = First and Final Inquiry (disciplinary mechanism)<br>
+        • NOT a best practice: "Use of Contractual Arrangements" — it's actually <em>"Avoidance"</em> of contractual arrangements</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu</h4>
+        <p>• NAS mulazimeen ka qanoon: <strong>NAS Employees Act 2018</strong> aur CSP Rules 2019<br>
+        • Article 51 = National Assembly mein kitni seats hain<br>
+        • HR Response = Usi din jawab (Same Day)<br>
+        • Digital system mein 3 apps: <strong>HRMIS</strong> (HR management), <strong>BMA</strong> (Budget), <strong>ESS</strong> (Employee Self Service)<br>
+        • FFI = First and Final Inquiry — discipline case mein<br>
+        • Contractual appointment se bachna best practice hai, nahi karna best practice nahi</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">NAS Act 2018</span>
+        <span class="kw">CSP Rules 2019</span>
+        <span class="kw">HRMIS + BMA + ESS</span>
+        <span class="kw">FFI</span>
+        <span class="kw">Same Day Response</span>
+        <span class="kw">Article 51</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">⚖️</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">E&D Rules 2020 — Penalties & Procedures</div>
+        <div class="topic-ur">E&D Rules 2020 — Saza aur Tareeqa Kaar (Number yaad karo!)</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 Penalties (Rule 4)</h4>
+        <p><strong>Minor Penalties:</strong> Censure, withholding of increment (max 3 years), withholding of promotion, recovery of loss<br>
+        <strong>Major Penalties:</strong> Reduction in rank, compulsory retirement, removal from service, dismissal from service<br><br>
+        <strong>KEY DIFFERENCE:</strong> Removal from service = future government employment possible. <strong>Dismissal</strong> = permanently disqualified from any government employment.<br><br>
+        <strong>Grounds to proceed (Rule 3):</strong> Inefficiency, Misconduct, Corruption, <strong>Subversive Activities</strong></p>
+      </div>
+      <div class="explain-box english">
+        <h4>🇬🇧 Critical Time Limits (Must Memorize!)</h4>
+        <p>• <strong>Suspension</strong> (Rule 5): max <span class="num-highlight">120 days</span> initially<br>
+        • <strong>Dispensing inquiry</strong> (Rule 7): decision within <span class="num-highlight">30 days</span> of receiving reply<br>
+        • <strong>Documents to Inquiry Officer</strong> (Rule 8): within <span class="num-highlight">7 days</span><br>
+        • <strong>Adjournment</strong> (Rule 10): max <span class="num-highlight">7 days</span><br>
+        • <strong>Inquiry completion</strong> (Rule 10): within <span class="num-highlight">60 days</span><br>
+        • <strong>Absence charge</strong> (Rule 16): if absence > <span class="num-highlight">1 year</span> proved → compulsory retirement/dismissal<br>
+        • <strong>Advocate not allowed</strong> (Rule 20): No lawyer before Inquiry Officer<br>
+        • <strong>1973 Rules</strong> (Rule 21): Repealed, but pending proceedings continue under them</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu — Numbers Yaad Karo!</h4>
+        <p>• <strong>Minor Penalty</strong>: Censure (chhoti saza — sirf warning/note on file)<br>
+        • <strong>Major Penalty</strong>: Compulsory retirement, Removal, Dismissal<br>
+        • <strong>Dismissal</strong> = Zindagi bhar government job nahi mil sakti — sab se bari saza<br>
+        • <strong>Suspension</strong>: Pehle max <strong>120 din</strong><br>
+        • <strong>Documents</strong> Inquiry Officer ko: <strong>7 din</strong><br>
+        • <strong>Inquiry khatam</strong> hone ki meeaad: <strong>60 din</strong><br>
+        • <strong>Adjournment</strong>: max <strong>7 din</strong><br>
+        • <strong>Ghair hazri</strong>: 1 saal se zyada sabit ho → dismissal<br>
+        • <strong>Vakeel nahi</strong> aa sakta Inquiry Officer ke saamne<br>
+        • <strong>Corruption</strong>: Agar ghar wale bhi zyada paisa rakhte hain bina wajah — Rule 3(c)(i)</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Censure = Minor</span>
+        <span class="kw">Dismissal = No Future Job</span>
+        <span class="kw">Suspension = 120 days</span>
+        <span class="kw">Documents = 7 days</span>
+        <span class="kw">Inquiry = 60 days</span>
+        <span class="kw">Absence > 1 year = Dismissal</span>
+        <span class="kw">No Advocate allowed</span>
+      </div>
+      <table class="mcq-table">
+        <tr><th>Q#</th><th>Key Fact</th><th>Answer</th></tr>
+        <tr><td class="num">Q10</td><td>Minor penalty?</td><td><span class="ans">Censure</span></td></tr>
+        <tr><td class="num">Q11</td><td>Max withholding of increment?</td><td><span class="ans">3 years</span></td></tr>
+        <tr><td class="num">Q13</td><td>Disqualifies future govt employment?</td><td><span class="ans">Dismissal from service</span></td></tr>
+        <tr><td class="num">Q14</td><td>Max initial suspension?</td><td><span class="ans">120 days</span></td></tr>
+        <tr><td class="num">Q15</td><td>Decision after reply (Rule 7)?</td><td><span class="ans">30 days</span></td></tr>
+        <tr><td class="num">Q16</td><td>Documents to IO?</td><td><span class="ans">7 days</span></td></tr>
+        <tr><td class="num">Q17</td><td>Max adjournment?</td><td><span class="ans">7 days</span></td></tr>
+        <tr><td class="num">Q18</td><td>Inquiry completion time?</td><td><span class="ans">60 days</span></td></tr>
+        <tr><td class="num">Q19</td><td>Absence charge proved = dismissal if more than?</td><td><span class="ans">1 year</span></td></tr>
+        <tr><td class="num">Q20</td><td>Advocate/lawyer allowed?</td><td><span class="ans">No — not allowed</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">📋</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">ESTACODE — Recruitment, Quotas & CSS Rules</div>
+        <div class="topic-ur">ESTACODE — Bharti, Quotas aur CSS Imtihaan ke Qwaaid</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 Key Facts</h4>
+        <p><strong>Quaid-e-Azam on services:</strong> "The backbone of the state"<br>
+        <strong>Article 240:</strong> Service appointments determined by Majlis-e-Shoora (Parliament)<br>
+        <strong>Article 241:</strong> Existing rules continue, can be amended by Federal/Provincial Government<br>
+        <strong>Article 27:</strong> Anti-discrimination + reservation allowed for up to <span class="num-highlight">40 years</span><br>
+        <strong>BPS 1–5</strong> appointments: On local basis<br>
+        <strong>Recruitment process:</strong> Must be finalized within <span class="num-highlight">120 days</span> of advertisement<br>
+        <strong>DSC Test weightage:</strong> <span class="num-highlight">70%</span> score in test<br>
+        <strong>Women quota:</strong> <span class="num-highlight">10%</span><br>
+        <strong>Minorities quota:</strong> <span class="num-highlight">5%</span><br>
+        <strong>Disability quota (ICT Act 2020):</strong> <span class="num-highlight">1%</span> of sanctioned posts<br>
+        <strong>Disability quota (2%) applied against:</strong> Total sanctioned posts<br>
+        <strong>Domicile for provincial quota:</strong> Based on <em>father's</em> domicile<br>
+        <strong>Ex-FATA (merged KPK districts) quota:</strong> <span class="num-highlight">3%</span><br>
+        <strong>CSS cut-off date:</strong> 31st December of year <em>preceding</em> the exam<br>
+        <strong>CSS max attempts:</strong> <span class="num-highlight">3 attempts</span></p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu — Numbers Pakke Karo</h4>
+        <p>• Quaid ne farmaya: "Services riyasat ki <strong>ریڑھ کی ہڈی</strong> hoti hain" (backbone)<br>
+        • Article 240: Appointment Parliament (Majlis-e-Shoora) ke qanoon se<br>
+        • BPS 1–5: Local basis pe fill hoti hain<br>
+        • Bharti mein <strong>120 din</strong> mein process khatam karo<br>
+        • Test ka weight: <strong>70%</strong><br>
+        • <strong>Khotay (Quotas)</strong>: Auraten: 10% | Aqaliyat: 5% | Maazoor: 1%<br>
+        • Ex-FATA (merged districts): 3%<br>
+        • Domicile: Baap ki domicile ke hisaab se<br>
+        • Article 27: 40 saal tak reservation ho sakta hai<br>
+        • CSS: Dec 31 (pichle saal ki) = eligibility cutoff | 3 mauke milte hain</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Backbone of State</span>
+        <span class="kw">Women = 10%</span>
+        <span class="kw">Minorities = 5%</span>
+        <span class="kw">Disability = 1%</span>
+        <span class="kw">Ex-FATA = 3%</span>
+        <span class="kw">Recruitment = 120 days</span>
+        <span class="kw">DSC Test = 70%</span>
+        <span class="kw">CSS = 3 attempts</span>
+        <span class="kw">Father's domicile</span>
+        <span class="kw">Article 27 = 40 years</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 4: CONSTITUTION ===================== -->
+<div class="tab-content" id="tab-const">
+
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <div class="topic-icon">📜</div>
+      <div class="topic-title-wrap">
+        <div class="topic-en">Key Constitutional Articles — Quick Reference</div>
+        <div class="topic-ur">Aham Articles — Jaldi Yaad Karo</div>
+      </div>
+      <div class="toggle-arrow">▼</div>
+    </div>
+    <div class="topic-body">
+      <div class="explain-box english">
+        <h4>🇬🇧 Must-Know Articles</h4>
+        <p>
+        <strong>Preamble:</strong> Authority of people = Sacred Trust<br>
+        <strong>Art. 6:</strong> Abrogating Constitution = <em>High Treason</em><br>
+        <strong>Art. 8:</strong> Law inconsistent with Fundamental Rights = <em>Void</em><br>
+        <strong>Art. 25:</strong> Equality of citizens<br>
+        <strong>Art. 27:</strong> No discrimination in services; reservation allowed up to 40 years<br>
+        <strong>Art. 51:</strong> Composition of National Assembly (number of seats)<br>
+        <strong>Art. 203C:</strong> Establishes Federal Shariat Court<br>
+        <strong>Art. 203D:</strong> FSC examines if laws are repugnant to Injunctions of Islam<br>
+        <strong>Art. 203F:</strong> FSC appellate power → Supreme Court<br>
+        <strong>Art. 213:</strong> Chief Election Commissioner appointed by President <em>in the manner provided</em><br>
+        <strong>Art. 226:</strong> Elections (except PM & CM) = Secret ballot<br>
+        <strong>Art. 227:</strong> All laws brought in conformity with Injunctions of Islam<br>
+        <strong>Art. 232:</strong> Emergency if: War, External Aggression, or Internal Disturbance<br>
+        <strong>Art. 238:</strong> Constitution amended by Act of Majlis-e-Shoora<br>
+        <strong>Art. 239:</strong> Amendment requires <span class="num-highlight">Two-thirds</span> of total membership<br>
+        <strong>Art. 240:</strong> Service appointments by Majlis-e-Shoora Act<br>
+        <strong>Art. 241:</strong> Existing rules continue, amended by Fed/Prov Govt<br>
+        <strong>Art. 243:</strong> Supreme Command of Armed Forces = <em>President</em><br>
+        <strong>Art. 251:</strong> National Language = <em>Urdu</em><br>
+        <strong>Art. 256:</strong> Private armies forbidden</p>
+      </div>
+      <div class="explain-box urdu">
+        <h4>🇵🇰 Roman Urdu — Yaad Karo!</h4>
+        <p>
+        <strong>Dibaacha (Preamble):</strong> Awam ka ikhtiyar = Sacred Trust (Amaanat)<br>
+        <strong>Art. 6:</strong> Aain todhna = Sareeh Ghaddaari (High Treason)<br>
+        <strong>Art. 8:</strong> Buniyadi Haqooq ke khilaf qanoon = Batil (Void)<br>
+        <strong>Art. 25:</strong> Shehriyon mein barabari<br>
+        <strong>Art. 27:</strong> Mulazmat mein tabheez nahi, 40 saal reservation ho sakta hai<br>
+        <strong>Art. 213:</strong> CEC = President appoint karte hain<br>
+        <strong>Art. 226:</strong> Elections = Khufiya Ray (Secret Ballot) — PM aur CM ka nahi<br>
+        <strong>Art. 227:</strong> Tamam qawaneen Islam ke mutabiq honge<br>
+        <strong>Art. 232:</strong> Emergency: Jang, Bahari Hamla, ya Andaruni Hangama<br>
+        <strong>Art. 239:</strong> Aain mein tabdili ke liye <strong>2/3 aksariyat</strong> chahiye<br>
+        <strong>Art. 243:</strong> Fauj ki supreme command = <strong>Sadar (President)</strong><br>
+        <strong>Art. 251:</strong> Qaumi Zaban = <strong>Urdu</strong><br>
+        <strong>Art. 256:</strong> Niji Lashkar (Private armies) mamnoo</p>
+      </div>
+      <div class="keywords-row">
+        <span class="kw">Art.6 = High Treason</span>
+        <span class="kw">Art.8 = Void</span>
+        <span class="kw">Art.239 = 2/3 Majority</span>
+        <span class="kw">Art.243 = President (Army)</span>
+        <span class="kw">Art.251 = Urdu</span>
+        <span class="kw">Art.232 = Emergency</span>
+        <span class="kw">Art.226 = Secret Ballot</span>
+        <span class="kw">FSC = Art.203C</span>
+      </div>
+      <div class="tip-box">
+        <h4>⚠️ Confusing Points — Dhyan Do!</h4>
+        <p><strong>Art. 226 Exception:</strong> Secret ballot applies to ALL elections EXCEPT PM and Chief Minister — those have different rules. Don't get confused!<br><br>
+        <strong>President vs PM:</strong> Art. 243 — Supreme Command of Armed Forces = President (not PM). But PM runs the govt day-to-day.<br><br>
+        <strong>Amendment:</strong> Art. 239 = 2/3 of TOTAL membership (not 2/3 of those present). This is a higher bar.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== TAB 5: QUICK SUMMARY ===================== -->
+<div class="tab-content" id="tab-summary">
+
+  <div class="summary-box">
+    <h3>📌 Exam mein Aane wale Top Numbers — Zaroor Yaad Karo!</h3>
+    <ul>
+      <li>⏱️ <strong>Same Day</strong> — HR Quick Response target</li>
+      <li>⏱️ <strong>120 days</strong> — Max suspension + Recruitment finalization</li>
+      <li>⏱️ <strong>60 days</strong> — Inquiry completion time limit</li>
+      <li>⏱️ <strong>30 days</strong> — Decision after dispensing inquiry</li>
+      <li>⏱️ <strong>7 days</strong> — Documents to IO; Max adjournment</li>
+      <li>⏱️ <strong>3 years</strong> — Max withholding of increment</li>
+      <li>⏱️ <strong>1 year</strong> — Absence charges → dismissal</li>
+      <li>👩 <strong>10%</strong> — Women's quota</li>
+      <li>✝️ <strong>5%</strong> — Minorities quota</li>
+      <li>♿ <strong>1%</strong> — Disability quota (ICT Act 2020)</li>
+      <li>🗺️ <strong>3%</strong> — Ex-FATA (merged KPK) quota</li>
+      <li>📊 <strong>70%</strong> — DSC test weightage</li>
+      <li>✍️ <strong>3 attempts</strong> — CSS exam maximum chances</li>
+      <li>📅 <strong>40 years</strong> — Article 27 reservation limit</li>
+      <li>🗳️ <strong>2/3 majority</strong> — Constitutional amendment (Art. 239)</li>
+    </ul>
+  </div>
+
+  <div class="summary-box">
+    <h3>🔑 Critical Word Pairs — Jo Logon Ko Confuse Karte Hain</h3>
+    <ul>
+      <li><strong>Skimming vs Scanning:</strong> Skim = overall idea | Scan = specific info dhoondna</li>
+      <li><strong>Acute vs Chronic Stress:</strong> Acute = temporary | Chronic = months tak</li>
+      <li><strong>Burnout vs Stress:</strong> Burnout = hopeless+detached | Stress = over-reactive</li>
+      <li><strong>Removal vs Dismissal:</strong> Removal = future job possible | Dismissal = permanent ban</li>
+      <li><strong>Paraphrasing vs Synthesis:</strong> Paraphrase = ek cheez rewording | Synthesis = kai cheezein combine karna</li>
+      <li><strong>Type 1 vs Type 2 Conditional:</strong> Type 1 = likely (will) | Type 2 = hypothetical (would)</li>
+      <li><strong>Compound vs Complex:</strong> Compound = two full sentences | Complex = one main + one dependent</li>
+    </ul>
+  </div>
+
+  <div class="summary-box">
+    <h3>🏆 Top MCQ Traps — Exam Mein Pooche Jate Hain</h3>
+    <ul>
+      <li>❌ "Contractual Arrangements" is NOT a best practice — it's <strong>Avoidance</strong> that is the best practice</li>
+      <li>❌ "Private armies" are <strong>forbidden</strong> under Art. 256 (not political parties)</li>
+      <li>❌ Supreme Command of Armed Forces = <strong>President</strong> (not PM or Army Chief)</li>
+      <li>❌ Constitution abrogation = <strong>High Treason</strong> (not just Treason)</li>
+      <li>❌ Law against Fundamental Rights = <strong>Void</strong> (not suspended or amended)</li>
+      <li>❌ CEC appointed by President <strong>"in the manner provided"</strong> — not alone</li>
+      <li>❌ DSC test score = <strong>70%</strong> weight (not 50% or 30%)</li>
+      <li>❌ Advocate before IO = <strong>NOT allowed</strong></li>
+      <li>❌ Domicile = Father's domicile (not your own, not mother's)</li>
+    </ul>
+  </div>
+
+  <div class="summary-box">
+    <h3>📚 3 File Summary — Aapki Teeno Files Ka Jaiza</h3>
+    <ul>
+      <li><strong>File 1 (MCQs_RW_Skills_Stress_Management):</strong> 60 MCQs — Time/Stress Management (Q1–30) + Reading & Writing (Q11–60)</li>
+      <li><strong>File 2 (Pre_promotion_Test_Prep):</strong> 100 MCQs — NAS HRM, E&D Rules 2020, ESTACODE (Recruitment/Quotas/CSS), Constitution of Pakistan</li>
+      <li><strong>File 3 (MCQs.docx):</strong> National Assembly Secretariat — Constitution related questions (Q85–100 visible)</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <h4>🎯 Last Minute Exam Tips — آخری وقت کی تیاری</h4>
+    <p>
+    1. <strong>Numbers se daro mat</strong> — just yaad karo: 7, 30, 60, 120 din (E&D Rules)<br>
+    2. <strong>Quotes system</strong> — Women 10%, Minorities 5%, Disability 1%, Ex-FATA 3%<br>
+    3. <strong>Stress Types</strong> — Acute = waqti, Chronic = lambi muddat, Burnout = detachment<br>
+    4. <strong>Sentence Types</strong> — Compound mein "and/but" | Complex mein "although/because/if"<br>
+    5. <strong>Constitution ka summary:</strong> Art. 6=Treason, Art. 8=Void, Art. 239=2/3, Art. 243=President, Art. 251=Urdu<br>
+    6. <strong>Dismissal = most severe</strong> — no future govt job ever<br>
+    7. Always read ALL options — exam mein zyada tar "C" answer hai (pattern dikha hai!)
+    </p>
+  </div>
+
+</div>
+
+<div style="text-align:center; padding: 30px; color: var(--muted); font-size: 0.85rem; background: white; margin-top: 20px;">
+  NAS Pre-Promotion Exam Study Guide • Tayyar kiya gaya June 2026 • Allah hafiz! 🇵🇰
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCard(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+    const body = card.querySelector('.topic-body');
+    if (card.classList.contains('open')) {
+      body.style.display = 'block';
+    } else {
+      body.style.display = 'none';
+    }
+  }
+
+  // Initialize open cards
+  document.querySelectorAll('.topic-card.open .topic-body').forEach(b => b.style.display = 'block');
+</script>
+</body>
+</html>
